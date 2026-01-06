@@ -15,6 +15,21 @@ const studentsInfo = [
   { firstname: "Emily", lastname: "Davis", score: 88 },
 ];
 
+function sortedByScore(studentsInfo) {
+  for (let i = 0; i < studentsInfo.length; i++) {
+    
+      for (let j = 0; j < studentsInfo.length - i - 1; j++) {
+        //เปลี่ยนจาก มากกว่า เป็นน้อยกว่า และเข้าถึง .score
+          if (studentsInfo[j].score < studentsInfo[j + 1].score) {
+              [studentsInfo[j], studentsInfo[j + 1]] = [studentsInfo[j + 1], studentsInfo[j]];
+          }
+      }
+  }
+  return studentsInfo;
+}
+
+
+
 const result = sortedByScore(studentsInfo);
 console.log(result);
 /*
